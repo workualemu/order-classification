@@ -1,0 +1,80 @@
+Experimentation Report: Online Purchase Orders Classification
+
+1. Data Preprocessing
+Loading & Cleaning:
+The dataset was loaded with appropriate parsing for dates and missing values. Columns with more than 80% missing values were dropped.
+
+Feature Engineering:
+
+Age Calculation:
+The AGE feature was estimated using the latest birthdate plus 18 years as a reference date, assuming all transactions occurred within a short time window.
+
+Imputation:
+Missing values in AGE, ORDER_HOUR, ANUMMER_02, MAHN_AKT, and MAHN_HOECHST were imputed using the median or mean grouped by the target class.
+
+Categorical Handling:
+Z_CARD_ART missing values were filled with 'NOT_CARD'.
+Z_LAST_NAME missing values were filled with 'unknown' and mapped to -1.
+Yes/No columns were converted to 1/0.
+One-hot encoding was applied to Z_METHODE, Z_CARD_ART, and WEEKDAY_ORDER.
+
+Date Features:
+TIME_ORDER was converted to ORDER_HOUR.
+B_BIRTHDATE and TIME_ORDER were dropped after feature extraction.
+DATE_LORDER was dropped due to insufficient context.
+
+Card Validity:
+Z_CARD_VALID was converted to the number of months until expiry from the reference date.
+2. Modeling
+
+One-Hot-encoding
+applied to Z_METHODE, Z_CARD_ART, WEEKDAY_ORDER
+
+Feature/Label Split:
+All columns except CLASS were used as features. The target was the CLASS column.
+
+Train/Test Split:
+Data was split 70%/30% for training and testing.
+
+Class Imbalance Handling:
+The dataset was highly imbalanced. Two main approaches were tested:
+
+Using class_weight='balanced' in Logistic Regression.
+Applying SMOTE (Synthetic Minority Over-sampling Technique) to balance the training data.
+
+Models Evaluated:
+
+Logistic Regression:
+Tested with and without SMOTE, and with class weighting.
+
+Random Forest Classifier:
+Trained with default parameters for comparison.
+3. Evaluation
+Metrics Used:
+
+Accuracy
+Precision
+Recall
+Confusion Matrix
+ROC Curve & AUC
+Results:
+
+The Random Forest model was able to capture more complex patterns and generally performed better on the imbalanced data.
+The number of predicted positives (1s) and negatives (0s) was reported for each model.
+ROC curves and AUC scores were used to compare model discrimination ability.
+
+4. Observations & Error Analysis
+Imbalanced Data:
+The main challenge was the imbalance between positive and negative classes. SMOTE and class weighting helped, but the minority class remained difficult to predict.
+Feature Importance:
+Random Forest provided insights into which features were most important for classification.
+Misclassifications:
+Analysis of the confusion matrix and misclassified samples suggested that some features may not be sufficient to distinguish high-risk orders, possibly due to missing or uninformative data.
+
+5. Conclusion
+Best Model:
+The Random Forest classifier, especially when combined with SMOTE, provided the best balance between recall and precision for the minority class.
+Next Steps:
+Further feature engineering or external data could improve results.
+Hyperparameter tuning for Random Forest and other models may yield additional gains.
+More advanced imbalance handling techniques could be explored.
